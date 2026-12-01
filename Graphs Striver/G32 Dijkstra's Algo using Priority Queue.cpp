@@ -105,3 +105,27 @@ Dijkstra's Algorithm
 - Use a min-heap priority queue to always process the node with the smallest tentative distance.
 - A normal FIFO queue does not prioritize smaller distances.
 - Priority Queue helps make Dijkstra efficient.
+
+What happens when the graph is dense?
+For a dense graph: 
+E = O(V^2)
+
+Substitue this into Dijkstra's complexity:
+= O((V + E) logV)
+= O((V + V^2) logV)
+Since V^2 dominates V:
+O(V^2 logV)
+final complexity for dense graph:
+O(V^2 logV)
+
+Can we do better for dense graphs?
+Yes
+When a graph is dense, we can implement Dijkstra using:
+(Adjacency matix + Linear Search)
+An adjacency matrix 
+A simple array to find the unprocessed vertex with smallest distance 
+Finding the minimum-distance vertex takes O(V) and we do this for V vertices 
+Therefore:
+O(V * V) = O(V ^2)
+
+
