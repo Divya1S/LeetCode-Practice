@@ -58,10 +58,10 @@ public:
             
             //we don't have enough nodes so we keep this group unchanged
             if(kthNode == nullptr) {
-                if(prevLast != nullptr) {
+                if(prevLast != nullptr) { //we have reversed atleast 1 group
                     prevLast->next = temp;
                 }
-                break;
+                break; //no previous groups to connect
             }
 
             ListNode* nextNode = kthNode->next; //we save the node immediately after the current group because we are about to disconnect it and could lose access to remaining linked list
