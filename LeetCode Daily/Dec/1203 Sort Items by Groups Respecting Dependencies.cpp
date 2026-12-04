@@ -18,6 +18,7 @@ public:
 	        result.push_back(u);
 	        que.pop();
 	        
+            //visiting all neighboring nodes
 	        for(int &v : adj[u]) {
 	            indegree[v]--;
 	            
@@ -77,6 +78,7 @@ public:
         vector<int> itemOrder  = topoSort(itemGraph, itemIndegree);
         vector<int> groupOrder = topoSort(groupGraph, groupIndegree);
         
+        //check for cycles
         if (itemOrder.empty() || groupOrder.empty()) {
             return vector<int>();
         }
@@ -88,8 +90,8 @@ public:
         }
         
         vector<int> result;
-        for (int group : groupOrder) {
-            result.insert(result.end(), groupToItemsInOrder[group].begin(), groupToItemsInOrder[group].end());
+        for (int g : groupOrder) {
+            result.insert(result.end(), groupToItemsInOrder[g].begin(), groupToItemsInOrder[g].end());
         }
         
         return result;
