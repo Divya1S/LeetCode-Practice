@@ -29,19 +29,22 @@ public:
             //skip outdated entires in the priority queue 
             if (effort > dist[r][c]) {
                 continue;
-            }
+            } //this asks "is the effort in the pq worse than the best effort we currently know for this cell?" If yes: continue (skip the current iteration and move to the next priority queue element)
 
             //exploring 4 neighbors
             for (int d = 0; d < 4; d++) {
                 int nr = r + dr[d];
                 int nc = c + dc[d];
 
+                //check whether the neighboring cell is valid
                 if(nr >= 0 && nr < rows && nc >= 0 && nc < cols) {
-                    int newEffort = max(effort, abs(heights[r][c] - heights[nr][nc]));
+                    int newEffort = max(effort, abs(heights[r][c] - heights[nr][nc])); //heights[r][c] gives the height of current cell and heights[nr][nc] gives the height of the neighboring cell
+                    //imp: we use max() instead of addition because the problem asks us to minimize the maximum single jump in height
 
-                    if(newEffort < dist[nr][nc]) {
-                        dist[nr][nc] = newEffort;
-                        pq.push({newEffort, nr, nc});
+                    //dist array: it stores the minimum effort required to reach every cell
+                    if(newEffort < dist[nr][nc]) { //we have found a better path
+                        dist[nr][nc] = newEffort; //update the dist array
+                        pq.push({newEffort, nr, nc}); //push neighboring cell into pq
                     }
                 }
             }
