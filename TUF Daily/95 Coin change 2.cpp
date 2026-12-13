@@ -33,6 +33,7 @@
 class Solution {
   public:
    int n;
+   const int MOD = 1e9 + 7;
 
    int solve(int i, vector<int>&coins, int amount, vector<vector<long long>>& dp) {
         if (amount == 0) {
@@ -54,7 +55,7 @@ class Solution {
         long long take = solve(i, coins, amount - coins[i], dp);
         long long skip = solve(i+1, coins, amount, dp);
 
-        return dp[i][amount] = skip + take;
+        return dp[i][amount] = (skip + take) % MOD;
    }
 
    int count(vector<int>&coins, int N, int amount) {
