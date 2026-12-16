@@ -74,3 +74,17 @@ public:
         return bridges;
     }
 };
+
+// V = n(number of servers)
+// E = connections.length (number of connections)
+
+// TC: O(V + E)
+// building the adj list iteraties over all edges once: O(E)
+// the dfs visits each vertex once and traverses each undirected edge 
+// twice (once from each endpoint): O(V + E)
+
+// SC: O(V + E)
+// adj list: stores 2E integers across V vectors taking O(V + E)
+// tracking arrays: disc, low takes O(V) space 
+// recursion start: in worst case (a single linear chain of servers) the DFS call 
+// stack reaches depth O(V)
