@@ -1,4 +1,4 @@
-//Counter Augmented Trie (Prefix Tree)
+//Counter Augmented Trie (Prefix Tree) Trie Advanced operations
 
 struct Node {
     // Array of pointers for the 26 lowercase English letters ('a' to 'z')
