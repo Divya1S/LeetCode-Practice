@@ -1,0 +1,76 @@
+// class Solution {
+// public:
+//     long long subArrayRanges(vector<int>& nums) {
+//         long long totalSum = 0;
+//         int n = nums.size();
+        
+//         // Iterate through all possible starting points of a subarray
+//         for (int i = 0; i < n; i++) {
+//             int currentMin = nums[i];
+//             int currentMax = nums[i];
+            
+//             // Expand the subarray ending at j and keep track of min and max
+//             for (int j = i; j < n; j++) {
+//                 currentMin = min(currentMin, nums[j]);
+//                 currentMax = max(currentMax, nums[j]);
+                
+//                 // Add the range of the current subarray (nums[i...j]) to the total sum
+//                 totalSum += (currentMax - currentMin);
+//             }
+//         }
+        
+//         return totalSum;
+//     }
+// };
+
+// TC: O(N^2)
+// SC: O(N)
+
+class Solution {
+public:
+    long long subArrayRanges(vector<int>& nums) {
+        int n = nums.size();
+        long long totalSum = 0;
+        vector<int> st;
+
+        // 1. Subtract the Sum of Subarray Minimums
+        for (int i = 0; i <= n; i++) {
+            // We use i == n as a boundary to force popping remaining elements in the stack
+            while (!st.empty() && (i == n || nums[st.back()] > nums[i])) {
+                int j = st.back();
+                st.pop_back();
+                
+                int leftBound = st.empty() ? -1 : st.back();
+                int rightBound = i;
+                
+                // Number of subarrays where nums[j] is the minimum
+                long long count = (long long)(j - leftBound) * (rightBound - j);
+                totalSum -= count * nums[j];
+            }
+            st.push_back(i);
+        }
+
+        st.clear();
+
+        // 2. Add the Sum of Subarray Maximums
+        for (int i = 0; i <= n; i++) {
+            while (!st.empty() && (i == n || nums[st.back()] < nums[i])) {
+                int j = st.back();
+                st.pop_back();
+                
+                int leftBound = st.empty() ? -1 : st.back();
+                int rightBound = i;
+                
+                // Number of subarrays where nums[j] is the maximum
+                long long count = (long long)(j - leftBound) * (rightBound - j);
+                totalSum += count * nums[j];
+            }
+            st.push_back(i);
+        }
+
+        return totalSum;
+    }
+};
+
+// TC: O(N)
+// SC: O(N)
